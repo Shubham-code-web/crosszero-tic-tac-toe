@@ -2,8 +2,7 @@
 
 Polished, single-screen (`100dvh`) Tic-Tac-Toe web game built with React 19, TypeScript, and Tailwind CSS v4. Features a four-screen console-style flow (`splash` → `menu` → `modeSelect` → `playing`), **Classic 3×3** and **Infinite 3-Mark** rule sets, Easy/Medium/Unbeatable Minimax AI with alpha-beta pruning, local Pass & Play with custom player names, optional turn shot clock, three atmospheric themes with zero external images, synthesized Web Audio sound effects, persistent `localStorage` stats, and Step Replay for the last 20 completed matches.
 
-**Live Demo:** [https://ais-pre-ultfd5hazkaxt3zxa6rsy5-944342418756.asia-east1.run.app](https://ais-pre-ultfd5hazkaxt3zxa6rsy5-944342418756.asia-east1.run.app)  
-*(Click **Publish** in AI Studio to claim a short public `https://<your-app>.ai.studio` URL and paste it here.)*
+**Live Demo:** https://ais-dev-ultfd5hazkaxt3zxa6rsy5-944342418756.asia-east1.run.app
 
 See [`ARCHITECTURE.md`](./ARCHITECTURE.md) for the screen state machine, FIFO queue engine, Minimax solver, theme backdrop layers, and design trade-offs.
 
