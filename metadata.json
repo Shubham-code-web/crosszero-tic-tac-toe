@@ -1,0 +1,6 @@
+{
+  "name": "Cross Zero",
+  "description": "A polished Tic-Tac-Toe game featuring unbeatable Minimax AI, local pass-and-play, dual Light Minimalist and Dark Neon Arcade themes, synthesized Web Audio effects, and persistent score tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

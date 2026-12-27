@@ -1,0 +1,561 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* 1. Midnight Slate (default): brushed charcoal, frosted slate glass, electric cyan X, warm coral-amber O */
+:root,
+[data-theme="midnight"] {
+  --canvas-bg: #0d1118;
+  --surface-bg: rgba(22, 29, 41, 0.76);
+  --surface-solid: #161d29;
+  --surface-muted: rgba(34, 44, 61, 0.72);
+  --board-chassis: linear-gradient(165deg, rgba(30, 39, 55, 0.84) 0%, rgba(17, 23, 33, 0.88) 100%);
+  --board-well: rgba(9, 13, 20, 0.56);
+  --tile-bg: linear-gradient(180deg, rgba(35, 45, 62, 0.92) 0%, rgba(24, 31, 44, 0.94) 100%);
+  --tile-hover: linear-gradient(180deg, rgba(44, 57, 78, 0.96) 0%, rgba(30, 39, 55, 0.96) 100%);
+  --tile-flat: #1b2332;
+  --tile-flat-hover: #242f43;
+  --border-hairline: rgba(164, 184, 214, 0.14);
+  --border-strong: rgba(164, 184, 214, 0.26);
+  --specular-top: rgba(255, 255, 255, 0.11);
+  --tile-top-sheen: rgba(255, 255, 255, 0.09);
+  --mark-shadow: rgba(0, 0, 0, 0.48);
+  --mark-highlight: rgba(255, 255, 255, 0.42);
+  --text-primary: #f3f6fa;
+  --text-secondary: #a6b4c8;
+  --text-muted: #8090a8;
+  --mark-x: #22d3ee;
+  --mark-o: #fb923c;
+  --win-cell-x: rgba(34, 211, 238, 0.17);
+  --win-cell-o: rgba(251, 146, 60, 0.17);
+  --win-border-x: rgba(34, 211, 238, 0.62);
+  --win-border-o: rgba(251, 146, 60, 0.62);
+  --strike-x: #67e8f9;
+  --strike-o: #fdba74;
+  --accent-bg: #22d3ee;
+  --accent-fg: #071319;
+  --accent-hover: #67e8f9;
+  --danger: #f87171;
+  --shadow-well: inset 0 2px 5px rgba(0, 0, 0, 0.52), inset 0 0 0 1px rgba(0, 0, 0, 0.3);
+  --shadow-tile: 0 3px 8px -3px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --shadow-tile-press: 0 1px 2px rgba(0, 0, 0, 0.5), inset 0 2px 5px rgba(0, 0, 0, 0.38);
+  --shadow-board: 0 28px 65px -24px rgba(0, 0, 0, 0.78), 0 8px 20px -8px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.13);
+  --shadow-card: 0 10px 26px -14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --shadow-drawer: -16px 0 48px rgba(0, 0, 0, 0.62);
+  --overlay-bg: rgba(5, 8, 13, 0.64);
+}
+
+/* 2. Paper Studio: tactile cotton paper, warm frosted ivory glass, ink-blue X, vermilion O */
+[data-theme="paper"] {
+  --canvas-bg: #f1ece2;
+  --surface-bg: rgba(252, 250, 245, 0.8);
+  --surface-solid: #fcfaf5;
+  --surface-muted: rgba(226, 219, 206, 0.72);
+  --board-chassis: linear-gradient(165deg, rgba(255, 253, 249, 0.9) 0%, rgba(236, 229, 216, 0.9) 100%);
+  --board-well: rgba(186, 173, 152, 0.24);
+  --tile-bg: linear-gradient(180deg, #ffffff 0%, #f8f5ef 100%);
+  --tile-hover: linear-gradient(180deg, #ffffff 0%, #fdfcf9 100%);
+  --tile-flat: #faf8f4;
+  --tile-flat-hover: #ffffff;
+  --border-hairline: rgba(92, 79, 64, 0.15);
+  --border-strong: rgba(92, 79, 64, 0.28);
+  --specular-top: rgba(255, 255, 255, 0.95);
+  --tile-top-sheen: rgba(255, 255, 255, 0.95);
+  --mark-shadow: rgba(28, 25, 23, 0.19);
+  --mark-highlight: rgba(255, 255, 255, 0.34);
+  --text-primary: #1c1917;
+  --text-secondary: #514a43;
+  --text-muted: #6e655b;
+  --mark-x: #1e40af;
+  --mark-o: #dc2626;
+  --win-cell-x: rgba(30, 64, 175, 0.1);
+  --win-cell-o: rgba(220, 38, 38, 0.1);
+  --win-border-x: rgba(30, 64, 175, 0.45);
+  --win-border-o: rgba(220, 38, 38, 0.45);
+  --strike-x: #1e40af;
+  --strike-o: #dc2626;
+  --accent-bg: #1c1917;
+  --accent-fg: #fcfaf6;
+  --accent-hover: #332e2a;
+  --danger: #b91c1c;
+  --shadow-well: inset 0 2px 4px rgba(105, 89, 68, 0.16), inset 0 0 0 1px rgba(105, 89, 68, 0.1);
+  --shadow-tile: 0 3px 8px -3px rgba(64, 52, 38, 0.16), 0 1px 2px rgba(64, 52, 38, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --shadow-tile-press: 0 1px 2px rgba(64, 52, 38, 0.1), inset 0 2px 4px rgba(64, 52, 38, 0.14);
+  --shadow-board: 0 26px 52px -22px rgba(64, 52, 38, 0.26), 0 8px 18px -8px rgba(64, 52, 38, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --shadow-card: 0 10px 24px -14px rgba(64, 52, 38, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --shadow-drawer: -14px 0 40px rgba(48, 39, 28, 0.16);
+  --overlay-bg: rgba(28, 25, 23, 0.36);
+}
+
+/* 3. Arcade Neon: dark smoked-glass cabinet, diffused cyan X & magenta O */
+[data-theme="neon"] {
+  --canvas-bg: #05060c;
+  --surface-bg: rgba(13, 17, 32, 0.72);
+  --surface-solid: #0d1120;
+  --surface-muted: rgba(25, 32, 56, 0.72);
+  --board-chassis: linear-gradient(165deg, rgba(20, 26, 48, 0.82) 0%, rgba(9, 12, 23, 0.88) 100%);
+  --board-well: rgba(4, 6, 14, 0.68);
+  --tile-bg: linear-gradient(180deg, rgba(22, 29, 52, 0.9) 0%, rgba(13, 17, 32, 0.94) 100%);
+  --tile-hover: linear-gradient(180deg, rgba(31, 40, 70, 0.96) 0%, rgba(18, 24, 45, 0.96) 100%);
+  --tile-flat: #121728;
+  --tile-flat-hover: #1a2138;
+  --border-hairline: rgba(126, 152, 224, 0.17);
+  --border-strong: rgba(0, 229, 255, 0.3);
+  --specular-top: rgba(160, 224, 255, 0.16);
+  --tile-top-sheen: rgba(160, 224, 255, 0.12);
+  --mark-shadow: rgba(0, 0, 0, 0.62);
+  --mark-highlight: rgba(255, 255, 255, 0.52);
+  --text-primary: #f5f8ff;
+  --text-secondary: #a6b3d6;
+  --text-muted: #7c8ab3;
+  --mark-x: #00e5ff;
+  --mark-o: #ff2d95;
+  --win-cell-x: rgba(0, 229, 255, 0.16);
+  --win-cell-o: rgba(255, 45, 149, 0.16);
+  --win-border-x: rgba(0, 229, 255, 0.72);
+  --win-border-o: rgba(255, 45, 149, 0.72);
+  --strike-x: #70f3ff;
+  --strike-o: #ff7cc0;
+  --accent-bg: #00e5ff;
+  --accent-fg: #030a10;
+  --accent-hover: #6cf0ff;
+  --danger: #ff5c8a;
+  --shadow-well: inset 0 2px 6px rgba(0, 0, 0, 0.72), inset 0 0 0 1px rgba(0, 229, 255, 0.08);
+  --shadow-tile: 0 3px 10px -3px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(160, 224, 255, 0.11);
+  --shadow-tile-press: 0 1px 3px rgba(0, 0, 0, 0.7), inset 0 2px 6px rgba(0, 0, 0, 0.55);
+  --shadow-board: 0 0 0 1px rgba(0, 229, 255, 0.18), 0 30px 72px -22px rgba(0, 0, 0, 0.88), 0 0 48px -20px rgba(0, 229, 255, 0.34), inset 0 1px 0 rgba(160, 224, 255, 0.2);
+  --shadow-card: 0 12px 28px -14px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(160, 224, 255, 0.12);
+  --shadow-drawer: -16px 0 54px rgba(0, 0, 0, 0.78);
+  --overlay-bg: rgba(3, 4, 10, 0.72);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow-x: hidden;
+  background-color: var(--canvas-bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Shared translucent glass material helpers (capped at 12-14px blur for mobile GPU efficiency) */
+.glass-panel {
+  background-color: var(--surface-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-card);
+}
+
+.glass-bar {
+  background-color: var(--surface-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: inset 0 -1px 0 var(--border-hairline), 0 4px 20px -14px rgba(0, 0, 0, 0.32);
+}
+
+.glass-drawer {
+  background-color: var(--surface-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-drawer), inset 1px 0 0 var(--specular-top);
+}
+
+.sheen-top {
+  box-shadow: inset 0 1px 0 var(--specular-top);
+}
+
+.board-tile-btn {
+  background: var(--tile-bg);
+  box-shadow: var(--shadow-tile);
+}
+
+@media (hover: hover) {
+  .board-tile-btn:not(:disabled):hover {
+    background: var(--tile-hover);
+    transform: translateY(-1.5px);
+  }
+}
+
+.board-tile-btn:not(:disabled):active {
+  transform: scale(0.97) translateY(0.5px);
+  box-shadow: var(--shadow-tile-press);
+}
+
+/* Slow ambient light drift (18s–24s ease-in-out loop) */
+@keyframes ambientDriftA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translate3d(2.5%, 2%, 0) scale(1.05);
+    opacity: 1;
+  }
+}
+
+@keyframes ambientDriftB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(4%, -3%, 0) scale(1.07);
+    opacity: 1;
+  }
+}
+
+@keyframes ambientDriftC {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.84;
+  }
+  50% {
+    transform: translate3d(-4%, 2.5%, 0) scale(1.06);
+    opacity: 1;
+  }
+}
+
+.ambient-drift-a {
+  animation: ambientDriftA 22s ease-in-out infinite;
+}
+
+.ambient-drift-b {
+  animation: ambientDriftB 19s ease-in-out infinite;
+}
+
+.ambient-drift-c {
+  animation: ambientDriftC 24s ease-in-out infinite;
+}
+
+/* Splash specular sweep across emblem when it locks into place */
+@keyframes specularSweep {
+  0% {
+    transform: translateX(-140%) skewX(-24deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(220%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+.specular-sweep {
+  animation: specularSweep 820ms cubic-bezier(0.22, 1, 0.36, 1) 460ms both;
+}
+
+/* Spotlight reveal behind STUDIO_NAME */
+@keyframes spotlightReveal {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.75);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.spotlight-reveal {
+  animation: spotlightReveal 760ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes strokeDraw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes strikeDraw {
+  from {
+    stroke-dashoffset: 100;
+    opacity: 0.4;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes cellWinPop {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  55% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes vanishWarning {
+  0%,
+  100% {
+    opacity: 0.86;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.42;
+    transform: scale(0.91);
+  }
+}
+
+@keyframes drawerSlideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes backdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes statusFade {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes screenEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes splashEmblemIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) rotate(-8deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.03) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes splashFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splashProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes floatSlowA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate3d(10px, -16px, 0) rotate(8deg);
+  }
+}
+
+@keyframes floatSlowB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(10deg);
+  }
+  50% {
+    transform: translate3d(-12px, 14px, 0) rotate(-4deg);
+  }
+}
+
+.mark-draw {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: strokeDraw 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.mark-draw-delayed {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: strokeDraw 210ms cubic-bezier(0.16, 1, 0.3, 1) 65ms forwards;
+}
+
+.strike-line-draw {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: strikeDraw 340ms cubic-bezier(0.16, 1, 0.3, 1) 70ms forwards;
+}
+
+.win-mark-pop {
+  animation: cellWinPop 360ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both;
+}
+
+.vanish-pulse {
+  animation: vanishWarning 1.35s ease-in-out infinite;
+}
+
+.drawer-enter {
+  animation: drawerSlideIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.backdrop-enter {
+  animation: backdropFade 180ms ease-out both;
+}
+
+.status-enter {
+  animation: statusFade 160ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.screen-enter {
+  animation: screenEnter 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.splash-emblem {
+  animation: splashEmblemIn 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.splash-fade-up {
+  animation: splashFadeUp 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.splash-progress {
+  transform-origin: left center;
+  animation: splashProgress 2400ms linear forwards;
+}
+
+.float-a {
+  animation: floatSlowA 11s ease-in-out infinite;
+}
+
+.float-b {
+  animation: floatSlowB 13s ease-in-out infinite;
+}
+
+.splash-logo-draw {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: strokeDraw 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.splash-logo-draw-delay {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: strokeDraw 460ms cubic-bezier(0.16, 1, 0.3, 1) 180ms forwards;
+}
+
+.splash-logo-draw-delay-2 {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: strokeDraw 460ms cubic-bezier(0.16, 1, 0.3, 1) 300ms forwards;
+}
+
+[data-theme="neon"] .neon-x {
+  filter: drop-shadow(0 0 7px rgba(0, 229, 255, 0.62));
+}
+
+[data-theme="neon"] .neon-o {
+  filter: drop-shadow(0 0 7px rgba(255, 45, 149, 0.62));
+}
+
+[data-theme="neon"] .neon-strike-x {
+  filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.9)) drop-shadow(0 0 20px rgba(0, 229, 255, 0.45));
+}
+
+[data-theme="neon"] .neon-strike-o {
+  filter: drop-shadow(0 0 8px rgba(255, 45, 149, 0.9)) drop-shadow(0 0 20px rgba(255, 45, 149, 0.45));
+}
+
+[data-theme="neon"] .neon-btn-accent {
+  box-shadow: 0 0 18px -4px rgba(0, 229, 255, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark-draw,
+  .mark-draw-delayed,
+  .strike-line-draw,
+  .win-mark-pop,
+  .vanish-pulse,
+  .drawer-enter,
+  .backdrop-enter,
+  .status-enter,
+  .screen-enter,
+  .splash-emblem,
+  .splash-fade-up,
+  .splash-progress,
+  .float-a,
+  .float-b,
+  .splash-logo-draw,
+  .splash-logo-draw-delay,
+  .splash-logo-draw-delay-2,
+  .ambient-drift-a,
+  .ambient-drift-b,
+  .ambient-drift-c,
+  .specular-sweep,
+  .spotlight-reveal {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .specular-sweep {
+    opacity: 0 !important;
+  }
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--mark-x);
+  outline-offset: 2px;
+}
